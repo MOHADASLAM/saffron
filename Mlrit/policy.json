@@ -1,0 +1,2855 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-12-18T10:56:00.468705+00:00",
+  "dialect": "sqlite",
+  "summary": {
+    "table_count": 9,
+    "pii_columns_detected": 48,
+    "tag_distribution": {
+      "PII_HIGH": 8,
+      "NON_SENSITIVE": 72,
+      "FINANCIAL_CONFIDENTIAL": 14,
+      "PII_MEDIUM": 20,
+      "FREE_TEXT_PII": 5,
+      "JSON_PII": 1
+    }
+  },
+  "roles": {
+    "Admin": {
+      "CARD_NUMBER": "raw",
+      "SSN": "raw",
+      "AADHAAR": "raw",
+      "PAN": "raw",
+      "ACCOUNT_NUMBER": "raw",
+      "FULL_NAME": "raw",
+      "PHONE": "raw",
+      "EMAIL": "raw",
+      "DOB": "raw",
+      "ADDRESS": "raw",
+      "BALANCE": "raw",
+      "CREDIT_SCORE": "raw",
+      "IFSC": "raw",
+      "REFERENCE_ID": "raw",
+      "EMPLOYER": "raw",
+      "UPI_ID": "raw",
+      "FREE_TEXT": "raw",
+      "JSON_DOCUMENT": "raw"
+    },
+    "Support": {
+      "CARD_NUMBER": "partial",
+      "SSN": "partial",
+      "AADHAAR": "partial",
+      "PAN": "partial",
+      "ACCOUNT_NUMBER": "partial",
+      "FULL_NAME": "partial",
+      "PHONE": "partial",
+      "EMAIL": "partial",
+      "DOB": "partial",
+      "ADDRESS": "partial",
+      "BALANCE": "range_band",
+      "CREDIT_SCORE": "range_band",
+      "IFSC": "raw",
+      "REFERENCE_ID": "partial",
+      "EMPLOYER": "partial",
+      "UPI_ID": "partial",
+      "FREE_TEXT": "scrub_partial",
+      "JSON_DOCUMENT": "scrub_partial"
+    },
+    "Analyst": {
+      "CARD_NUMBER": "hash",
+      "SSN": "redact",
+      "AADHAAR": "redact",
+      "PAN": "redact",
+      "ACCOUNT_NUMBER": "hash",
+      "FULL_NAME": "hash",
+      "PHONE": "hash",
+      "EMAIL": "hash",
+      "DOB": "redact",
+      "ADDRESS": "redact",
+      "BALANCE": "redact",
+      "CREDIT_SCORE": "range_band",
+      "IFSC": "raw",
+      "REFERENCE_ID": "hash",
+      "EMPLOYER": "hash",
+      "UPI_ID": "hash",
+      "FREE_TEXT": "scrub_redact",
+      "JSON_DOCUMENT": "scrub_redact"
+    }
+  },
+  "tables": {
+    "accounts": {
+      "row_count": 8000,
+      "columns": {
+        "account_no": {
+          "table": "accounts",
+          "column": "account_no",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": true,
+          "pii_type": "ACCOUNT_NUMBER",
+          "sensitivity_tag": "PII_HIGH",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "customer_id": {
+          "table": "accounts",
+          "column": "customer_id",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 1.0,
+          "detection_sources": [
+            "structural_key"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Structural join/primary identifier"
+        },
+        "branch_code": {
+          "table": "accounts",
+          "column": "branch_code",
+          "data_type": "VARCHAR(6)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 1.0,
+          "detection_sources": [
+            "structural_key"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Structural join/primary identifier"
+        },
+        "ifsc": {
+          "table": "accounts",
+          "column": "ifsc",
+          "data_type": "VARCHAR(11)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "IFSC",
+          "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+          "confidence": 0.98,
+          "detection_sources": [
+            "column_alias",
+            "regex:IFSC"
+          ],
+          "embedded_pii_types": [
+            "IFSC"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "acct_type": {
+          "table": "accounts",
+          "column": "acct_type",
+          "data_type": "VARCHAR(12)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: SAVINGS, SALARY, FD); no PII patterns matched."
+        },
+        "curr_bal": {
+          "table": "accounts",
+          "column": "curr_bal",
+          "data_type": "DECIMAL(15,2)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "BALANCE",
+          "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "range_band",
+            "Analyst": "redact"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "open_dt": {
+          "table": "accounts",
+          "column": "open_dt",
+          "data_type": "DATE",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: 2026-08-31, 2026-08-30, 2026-08-29); no PII patterns matched."
+        },
+        "acct_status": {
+          "table": "accounts",
+          "column": "acct_status",
+          "data_type": "VARCHAR(10)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: ACTIVE, CLOSED, DORMANT); no PII patterns matched."
+        },
+        "nominee_nm": {
+          "table": "accounts",
+          "column": "nominee_nm",
+          "data_type": "VARCHAR(80)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "FULL_NAME",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 94,
+          "null_ratio": 0.2167,
+          "inspection_note": null
+        },
+        "nominee_rel": {
+          "table": "accounts",
+          "column": "nominee_rel",
+          "data_type": "VARCHAR(20)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 94,
+          "null_ratio": 0.2167,
+          "inspection_note": "Inspected 94 non-null samples (top values: Spouse, Mother, Son); no PII patterns matched."
+        },
+        "od_limit_inr": {
+          "table": "accounts",
+          "column": "od_limit_inr",
+          "data_type": "DECIMAL(15,2)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "BALANCE",
+          "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "range_band",
+            "Analyst": "redact"
+          },
+          "sample_count": 26,
+          "null_ratio": 0.975,
+          "inspection_note": null
+        },
+        "int_rate_pct": {
+          "table": "accounts",
+          "column": "int_rate_pct",
+          "data_type": "DECIMAL(5,2)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: 3, 3.25, 2.75); no PII patterns matched."
+        },
+        "extra_info": {
+          "table": "accounts",
+          "column": "extra_info",
+          "data_type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "FREE_TEXT",
+          "sensitivity_tag": "FREE_TEXT_PII",
+          "confidence": 0.93,
+          "detection_sources": [
+            "column_alias",
+            "free_text_scan"
+          ],
+          "embedded_pii_types": [
+            "AADHAAR",
+            "EMAIL",
+            "PHONE"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "scrub_partial",
+            "Analyst": "scrub_redact"
+          },
+          "sample_count": 21,
+          "null_ratio": 0.9583,
+          "inspection_note": null
+        },
+        "last_txn_dt": {
+          "table": "accounts",
+          "column": "last_txn_dt",
+          "data_type": "DATE",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 76,
+          "null_ratio": 0.3667,
+          "inspection_note": "Inspected 76 non-null samples (top values: 2026-09-26, 2026-09-01, 2026-09-24); no PII patterns matched."
+        }
+      }
+    },
+    "branches": {
+      "row_count": 60,
+      "columns": {
+        "branch_code": {
+          "table": "branches",
+          "column": "branch_code",
+          "data_type": "VARCHAR(6)",
+          "nullable": false,
+          "primary_key": true,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 1.0,
+          "detection_sources": [
+            "structural_key"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 60,
+          "null_ratio": 0.0,
+          "inspection_note": "Structural join/primary identifier"
+        },
+        "ifsc": {
+          "table": "branches",
+          "column": "ifsc",
+          "data_type": "VARCHAR(11)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "IFSC",
+          "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+          "confidence": 0.98,
+          "detection_sources": [
+            "column_alias",
+            "regex:IFSC"
+          ],
+          "embedded_pii_types": [
+            "IFSC"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 60,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "branch_nm": {
+          "table": "branches",
+          "column": "branch_nm",
+          "data_type": "VARCHAR(80)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 60,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 60 non-null samples (top values: Guwahati - Neelgiri Apartments, Bengaluru - Sneh Residency, Mumbai - Tulsi Residency); no PII patterns matched."
+        },
+        "addr": {
+          "table": "branches",
+          "column": "addr",
+          "data_type": "VARCHAR(160)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "ADDRESS",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "redact"
+          },
+          "sample_count": 60,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "city": {
+          "table": "branches",
+          "column": "city",
+          "data_type": "VARCHAR(40)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 60,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 60 non-null samples (top values: Bengaluru, Mumbai, New Delhi); no PII patterns matched."
+        },
+        "state": {
+          "table": "branches",
+          "column": "state",
+          "data_type": "VARCHAR(40)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 60,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 60 non-null samples (top values: Maharashtra, Karnataka, Gujarat); no PII patterns matched."
+        },
+        "pincode": {
+          "table": "branches",
+          "column": "pincode",
+          "data_type": "VARCHAR(6)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "ADDRESS",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "redact"
+          },
+          "sample_count": 60,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "branch_phone": {
+          "table": "branches",
+          "column": "branch_phone",
+          "data_type": "VARCHAR(20)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "PHONE",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.98,
+          "detection_sources": [
+            "column_alias",
+            "regex:PHONE"
+          ],
+          "embedded_pii_types": [
+            "PHONE"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 60,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "branch_email": {
+          "table": "branches",
+          "column": "branch_email",
+          "data_type": "VARCHAR(80)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "EMAIL",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.98,
+          "detection_sources": [
+            "column_alias",
+            "regex:EMAIL"
+          ],
+          "embedded_pii_types": [
+            "EMAIL"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 60,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "region": {
+          "table": "branches",
+          "column": "region",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 60,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 60 non-null samples (top values: South, West, North); no PII patterns matched."
+        },
+        "opened_on": {
+          "table": "branches",
+          "column": "opened_on",
+          "data_type": "DATE",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 60,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 60 non-null samples (top values: 2000-08-21, 1998-02-06, 2000-07-04); no PII patterns matched."
+        }
+      }
+    },
+    "cards": {
+      "row_count": 6000,
+      "columns": {
+        "CARD_REF": {
+          "table": "cards",
+          "column": "CARD_REF",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": true,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 1.0,
+          "detection_sources": [
+            "structural_key"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Structural join/primary identifier"
+        },
+        "CUSTOMER_ID": {
+          "table": "cards",
+          "column": "CUSTOMER_ID",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 1.0,
+          "detection_sources": [
+            "structural_key"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Structural join/primary identifier"
+        },
+        "LINKED_ACCT": {
+          "table": "cards",
+          "column": "LINKED_ACCT",
+          "data_type": "VARCHAR(16)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "ACCOUNT_NUMBER",
+          "sensitivity_tag": "PII_HIGH",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 87,
+          "null_ratio": 0.275,
+          "inspection_note": null
+        },
+        "CARD_NO": {
+          "table": "cards",
+          "column": "CARD_NO",
+          "data_type": "VARCHAR(19)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "CARD_NUMBER",
+          "sensitivity_tag": "PII_HIGH",
+          "confidence": 0.98,
+          "detection_sources": [
+            "column_alias",
+            "luhn_check"
+          ],
+          "embedded_pii_types": [
+            "AADHAAR",
+            "CARD_NUMBER"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "CARD_NETWORK": {
+          "table": "cards",
+          "column": "CARD_NETWORK",
+          "data_type": "VARCHAR(12)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: VISA, MASTERCARD); no PII patterns matched."
+        },
+        "CARD_TYPE": {
+          "table": "cards",
+          "column": "CARD_TYPE",
+          "data_type": "VARCHAR(8)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: DEBIT, CREDIT); no PII patterns matched."
+        },
+        "CARD_VARIANT": {
+          "table": "cards",
+          "column": "CARD_VARIANT",
+          "data_type": "VARCHAR(12)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: Classic, Gold, Platinum); no PII patterns matched."
+        },
+        "NAME_ON_CARD": {
+          "table": "cards",
+          "column": "NAME_ON_CARD",
+          "data_type": "VARCHAR(26)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "FULL_NAME",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "EXP_MM": {
+          "table": "cards",
+          "column": "EXP_MM",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: 10, 9, 4); no PII patterns matched."
+        },
+        "EXP_YYYY": {
+          "table": "cards",
+          "column": "EXP_YYYY",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: 2025, 2030, 2031); no PII patterns matched."
+        },
+        "CREDIT_LIMIT": {
+          "table": "cards",
+          "column": "CREDIT_LIMIT",
+          "data_type": "DECIMAL(15,2)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "BALANCE",
+          "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "range_band",
+            "Analyst": "redact"
+          },
+          "sample_count": 33,
+          "null_ratio": 0.725,
+          "inspection_note": null
+        },
+        "OUTSTANDING_AMT": {
+          "table": "cards",
+          "column": "OUTSTANDING_AMT",
+          "data_type": "DECIMAL(15,2)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "BALANCE",
+          "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "range_band",
+            "Analyst": "redact"
+          },
+          "sample_count": 33,
+          "null_ratio": 0.725,
+          "inspection_note": null
+        },
+        "CARD_STATUS": {
+          "table": "cards",
+          "column": "CARD_STATUS",
+          "data_type": "VARCHAR(12)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: ACTIVE, EXPIRED, HOTLISTED); no PII patterns matched."
+        },
+        "ISSUED_ON": {
+          "table": "cards",
+          "column": "ISSUED_ON",
+          "data_type": "DATE",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: 2026-09-18, 2026-09-20, 2026-09-19); no PII patterns matched."
+        }
+      }
+    },
+    "customers": {
+      "row_count": 5000,
+      "columns": {
+        "customer_id": {
+          "table": "customers",
+          "column": "customer_id",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": true,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 1.0,
+          "detection_sources": [
+            "structural_key"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Structural join/primary identifier"
+        },
+        "cust_nm": {
+          "table": "customers",
+          "column": "cust_nm",
+          "data_type": "VARCHAR(80)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "FULL_NAME",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "gender": {
+          "table": "customers",
+          "column": "gender",
+          "data_type": "VARCHAR(8)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 119,
+          "null_ratio": 0.0083,
+          "inspection_note": "Inspected 119 non-null samples (top values: M, F, Male); no PII patterns matched."
+        },
+        "dob_dt": {
+          "table": "customers",
+          "column": "dob_dt",
+          "data_type": "DATE",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "DOB",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "redact"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "mob_no": {
+          "table": "customers",
+          "column": "mob_no",
+          "data_type": "VARCHAR(20)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "PHONE",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.98,
+          "detection_sources": [
+            "column_alias",
+            "regex:PHONE"
+          ],
+          "embedded_pii_types": [
+            "AADHAAR",
+            "PHONE"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "emailid": {
+          "table": "customers",
+          "column": "emailid",
+          "data_type": "VARCHAR(80)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "EMAIL",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.98,
+          "detection_sources": [
+            "column_alias",
+            "regex:EMAIL"
+          ],
+          "embedded_pii_types": [
+            "EMAIL"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 114,
+          "null_ratio": 0.05,
+          "inspection_note": null
+        },
+        "addr_line1": {
+          "table": "customers",
+          "column": "addr_line1",
+          "data_type": "VARCHAR(120)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "ADDRESS",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "redact"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "addr_line2": {
+          "table": "customers",
+          "column": "addr_line2",
+          "data_type": "VARCHAR(120)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "ADDRESS",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "redact"
+          },
+          "sample_count": 103,
+          "null_ratio": 0.1417,
+          "inspection_note": null
+        },
+        "city": {
+          "table": "customers",
+          "column": "city",
+          "data_type": "VARCHAR(40)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: Mumbai, Pune, Hyderabad); no PII patterns matched."
+        },
+        "state": {
+          "table": "customers",
+          "column": "state",
+          "data_type": "VARCHAR(40)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: Maharashtra, Uttar Pradesh, Tamil Nadu); no PII patterns matched."
+        },
+        "pincode": {
+          "table": "customers",
+          "column": "pincode",
+          "data_type": "VARCHAR(6)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "ADDRESS",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "redact"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "pita_nm": {
+          "table": "customers",
+          "column": "pita_nm",
+          "data_type": "VARCHAR(80)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "FULL_NAME",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 100,
+          "null_ratio": 0.1667,
+          "inspection_note": null
+        },
+        "alt_mob": {
+          "table": "customers",
+          "column": "alt_mob",
+          "data_type": "VARCHAR(20)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "PHONE",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.98,
+          "detection_sources": [
+            "column_alias",
+            "regex:PHONE"
+          ],
+          "embedded_pii_types": [
+            "AADHAAR",
+            "PHONE"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 33,
+          "null_ratio": 0.925,
+          "inspection_note": null
+        },
+        "occupation": {
+          "table": "customers",
+          "column": "occupation",
+          "data_type": "VARCHAR(40)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 118,
+          "null_ratio": 0.0167,
+          "inspection_note": "Inspected 118 non-null samples (top values: Salaried - Private, Salaried - Government, Self-Employed); no PII patterns matched."
+        },
+        "segment": {
+          "table": "customers",
+          "column": "segment",
+          "data_type": "VARCHAR(20)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: Retail, Salaried, Senior Citizen); no PII patterns matched."
+        },
+        "risk_cat": {
+          "table": "customers",
+          "column": "risk_cat",
+          "data_type": "VARCHAR(8)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: LOW, MEDIUM, HIGH); no PII patterns matched."
+        },
+        "home_branch": {
+          "table": "customers",
+          "column": "home_branch",
+          "data_type": "VARCHAR(6)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: 590505, 587648, 748519); no PII patterns matched."
+        },
+        "customer_since": {
+          "table": "customers",
+          "column": "customer_since",
+          "data_type": "DATE",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: 2019-05-22, 2008-06-23, 2009-02-09); no PII patterns matched."
+        },
+        "preferred_lang": {
+          "table": "customers",
+          "column": "preferred_lang",
+          "data_type": "VARCHAR(12)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 108,
+          "null_ratio": 0.1,
+          "inspection_note": "Inspected 108 non-null samples (top values: English, Hindi, Gujarati); no PII patterns matched."
+        },
+        "last_login_ts": {
+          "table": "customers",
+          "column": "last_login_ts",
+          "data_type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 99,
+          "null_ratio": 0.175,
+          "inspection_note": "Inspected 99 non-null samples (top values: 2026-08-09T16:39:40, 2026-08-30T09:16:23, 2026-09-28T13:21:00); no PII patterns matched."
+        }
+      }
+    },
+    "international_customers": {
+      "row_count": 300,
+      "columns": {
+        "customer_id": {
+          "table": "international_customers",
+          "column": "customer_id",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": true,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 1.0,
+          "detection_sources": [
+            "structural_key"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Structural join/primary identifier"
+        },
+        "ssn": {
+          "table": "international_customers",
+          "column": "ssn",
+          "data_type": "VARCHAR(11)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "SSN",
+          "sensitivity_tag": "PII_HIGH",
+          "confidence": 0.98,
+          "detection_sources": [
+            "column_alias",
+            "regex:SSN"
+          ],
+          "embedded_pii_types": [
+            "SSN"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "redact"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "us_addr": {
+          "table": "international_customers",
+          "column": "us_addr",
+          "data_type": "VARCHAR(120)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "ADDRESS",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "redact"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "us_city": {
+          "table": "international_customers",
+          "column": "us_city",
+          "data_type": "VARCHAR(40)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: Sunnyvale, Houston, Fremont); no PII patterns matched."
+        },
+        "us_state": {
+          "table": "international_customers",
+          "column": "us_state",
+          "data_type": "VARCHAR(2)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: CA, TX, NC); no PII patterns matched."
+        },
+        "us_zip": {
+          "table": "international_customers",
+          "column": "us_zip",
+          "data_type": "VARCHAR(10)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "ADDRESS",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "redact"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "us_phone": {
+          "table": "international_customers",
+          "column": "us_phone",
+          "data_type": "VARCHAR(24)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "PHONE",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.98,
+          "detection_sources": [
+            "column_alias",
+            "regex:PHONE"
+          ],
+          "embedded_pii_types": [
+            "PHONE"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 112,
+          "null_ratio": 0.0667,
+          "inspection_note": null
+        },
+        "residency_status": {
+          "table": "international_customers",
+          "column": "residency_status",
+          "data_type": "VARCHAR(20)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: Green Card Holder, US Citizen, H-1B); no PII patterns matched."
+        },
+        "fatca_flag": {
+          "table": "international_customers",
+          "column": "fatca_flag",
+          "data_type": "VARCHAR(1)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: Y, N); no PII patterns matched."
+        },
+        "tax_form": {
+          "table": "international_customers",
+          "column": "tax_form",
+          "data_type": "VARCHAR(8)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: W-9, W-8BEN); no PII patterns matched."
+        },
+        "tin_country": {
+          "table": "international_customers",
+          "column": "tin_country",
+          "data_type": "VARCHAR(2)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: US); no PII patterns matched."
+        },
+        "fatca_reported_on": {
+          "table": "international_customers",
+          "column": "fatca_reported_on",
+          "data_type": "DATE",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 105,
+          "null_ratio": 0.125,
+          "inspection_note": "Inspected 105 non-null samples (top values: 2026-05-23, 2026-05-14, 2026-05-22); no PII patterns matched."
+        }
+      }
+    },
+    "kyc_records": {
+      "row_count": 5400,
+      "columns": {
+        "kyc_id": {
+          "table": "kyc_records",
+          "column": "kyc_id",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": true,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 1.0,
+          "detection_sources": [
+            "structural_key"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Structural join/primary identifier"
+        },
+        "customer_id": {
+          "table": "kyc_records",
+          "column": "customer_id",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 1.0,
+          "detection_sources": [
+            "structural_key"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Structural join/primary identifier"
+        },
+        "pan_no": {
+          "table": "kyc_records",
+          "column": "pan_no",
+          "data_type": "VARCHAR(10)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "PAN",
+          "sensitivity_tag": "PII_HIGH",
+          "confidence": 0.98,
+          "detection_sources": [
+            "column_alias",
+            "regex:PAN"
+          ],
+          "embedded_pii_types": [
+            "PAN"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "redact"
+          },
+          "sample_count": 116,
+          "null_ratio": 0.0333,
+          "inspection_note": null
+        },
+        "aadhaar_no": {
+          "table": "kyc_records",
+          "column": "aadhaar_no",
+          "data_type": "VARCHAR(16)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "AADHAAR",
+          "sensitivity_tag": "PII_HIGH",
+          "confidence": 0.98,
+          "detection_sources": [
+            "column_alias",
+            "regex:AADHAAR"
+          ],
+          "embedded_pii_types": [
+            "AADHAAR"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "redact"
+          },
+          "sample_count": 112,
+          "null_ratio": 0.0667,
+          "inspection_note": null
+        },
+        "ovd_type": {
+          "table": "kyc_records",
+          "column": "ovd_type",
+          "data_type": "VARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 113,
+          "null_ratio": 0.0583,
+          "inspection_note": "Inspected 113 non-null samples (top values: Aadhaar, Passport, Voter ID); no PII patterns matched."
+        },
+        "kyc_status": {
+          "table": "kyc_records",
+          "column": "kyc_status",
+          "data_type": "VARCHAR(12)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: VERIFIED, EXPIRED, PENDING); no PII patterns matched."
+        },
+        "kyc_mode": {
+          "table": "kyc_records",
+          "column": "kyc_mode",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: In-Person, Aadhaar OTP, CKYC Download); no PII patterns matched."
+        },
+        "verified_on": {
+          "table": "kyc_records",
+          "column": "verified_on",
+          "data_type": "DATE",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 113,
+          "null_ratio": 0.0583,
+          "inspection_note": "Inspected 113 non-null samples (top values: 2026-03-12, 2025-04-21, 2026-07-01); no PII patterns matched."
+        },
+        "verified_by": {
+          "table": "kyc_records",
+          "column": "verified_by",
+          "data_type": "VARCHAR(12)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 113,
+          "null_ratio": 0.0583,
+          "inspection_note": "Inspected 113 non-null samples (top values: E281110, E165706, E674345); no PII patterns matched."
+        },
+        "next_review_dt": {
+          "table": "kyc_records",
+          "column": "next_review_dt",
+          "data_type": "DATE",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 105,
+          "null_ratio": 0.125,
+          "inspection_note": "Inspected 105 non-null samples (top values: 2036-03-12, 2035-04-21, 2034-07-01); no PII patterns matched."
+        },
+        "kyc_meta": {
+          "table": "kyc_records",
+          "column": "kyc_meta",
+          "data_type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "JSON_DOCUMENT",
+          "sensitivity_tag": "JSON_PII",
+          "confidence": 0.95,
+          "detection_sources": [
+            "column_alias",
+            "json_scan"
+          ],
+          "embedded_pii_types": [
+            "AADHAAR",
+            "EMAIL",
+            "FREE_TEXT",
+            "FULL_NAME",
+            "PAN",
+            "PHONE"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "scrub_partial",
+            "Analyst": "scrub_redact"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        }
+      }
+    },
+    "loan_applications": {
+      "row_count": 1500,
+      "columns": {
+        "app_id": {
+          "table": "loan_applications",
+          "column": "app_id",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": true,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 1.0,
+          "detection_sources": [
+            "structural_key"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Structural join/primary identifier"
+        },
+        "customer_id": {
+          "table": "loan_applications",
+          "column": "customer_id",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 1.0,
+          "detection_sources": [
+            "structural_key"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Structural join/primary identifier"
+        },
+        "loan_type": {
+          "table": "loan_applications",
+          "column": "loan_type",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: Personal, Gold, Auto); no PII patterns matched."
+        },
+        "applied_on": {
+          "table": "loan_applications",
+          "column": "applied_on",
+          "data_type": "DATE",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: 2026-09-28, 2025-11-07, 2026-09-26); no PII patterns matched."
+        },
+        "amt_requested_inr": {
+          "table": "loan_applications",
+          "column": "amt_requested_inr",
+          "data_type": "DECIMAL(15,2)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "BALANCE",
+          "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "range_band",
+            "Analyst": "redact"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "tenure_mths": {
+          "table": "loan_applications",
+          "column": "tenure_mths",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: 12, 48, 6); no PII patterns matched."
+        },
+        "declared_income_inr": {
+          "table": "loan_applications",
+          "column": "declared_income_inr",
+          "data_type": "DECIMAL(15,2)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "BALANCE",
+          "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "range_band",
+            "Analyst": "redact"
+          },
+          "sample_count": 110,
+          "null_ratio": 0.0833,
+          "inspection_note": null
+        },
+        "employer_nm": {
+          "table": "loan_applications",
+          "column": "employer_nm",
+          "data_type": "VARCHAR(60)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "EMPLOYER",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 71,
+          "null_ratio": 0.4083,
+          "inspection_note": null
+        },
+        "emp_type": {
+          "table": "loan_applications",
+          "column": "emp_type",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: Self-Employed, Salaried, Homemaker); no PII patterns matched."
+        },
+        "credit_score": {
+          "table": "loan_applications",
+          "column": "credit_score",
+          "data_type": "INTEGER",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "CREDIT_SCORE",
+          "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "range_band",
+            "Analyst": "range_band"
+          },
+          "sample_count": 117,
+          "null_ratio": 0.025,
+          "inspection_note": null
+        },
+        "decision": {
+          "table": "loan_applications",
+          "column": "decision",
+          "data_type": "VARCHAR(12)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: APPROVED, PENDING, REJECTED); no PII patterns matched."
+        },
+        "sanctioned_amt_inr": {
+          "table": "loan_applications",
+          "column": "sanctioned_amt_inr",
+          "data_type": "DECIMAL(15,2)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "BALANCE",
+          "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "range_band",
+            "Analyst": "redact"
+          },
+          "sample_count": 40,
+          "null_ratio": 0.6667,
+          "inspection_note": null
+        },
+        "roi_pct": {
+          "table": "loan_applications",
+          "column": "roi_pct",
+          "data_type": "DECIMAL(5,2)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 40,
+          "null_ratio": 0.6667,
+          "inspection_note": "Inspected 40 non-null samples (top values: 9.45, 10.25, 9); no PII patterns matched."
+        },
+        "col_7": {
+          "table": "loan_applications",
+          "column": "col_7",
+          "data_type": "VARCHAR(12)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "PAN",
+          "sensitivity_tag": "PII_HIGH",
+          "confidence": 1.0,
+          "detection_sources": [
+            "regex:PAN"
+          ],
+          "embedded_pii_types": [
+            "PAN"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "redact"
+          },
+          "sample_count": 31,
+          "null_ratio": 0.925,
+          "inspection_note": null
+        },
+        "remarks": {
+          "table": "loan_applications",
+          "column": "remarks",
+          "data_type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "FREE_TEXT",
+          "sensitivity_tag": "FREE_TEXT_PII",
+          "confidence": 0.93,
+          "detection_sources": [
+            "column_alias",
+            "free_text_scan"
+          ],
+          "embedded_pii_types": [
+            "EMAIL",
+            "PHONE"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "scrub_partial",
+            "Analyst": "scrub_redact"
+          },
+          "sample_count": 87,
+          "null_ratio": 0.275,
+          "inspection_note": null
+        }
+      }
+    },
+    "support_tickets": {
+      "row_count": 3000,
+      "columns": {
+        "ticket_id": {
+          "table": "support_tickets",
+          "column": "ticket_id",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": true,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 1.0,
+          "detection_sources": [
+            "structural_key"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Structural join/primary identifier"
+        },
+        "customer_id": {
+          "table": "support_tickets",
+          "column": "customer_id",
+          "data_type": "VARCHAR(16)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 1.0,
+          "detection_sources": [
+            "structural_key"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 117,
+          "null_ratio": 0.025,
+          "inspection_note": "Structural join/primary identifier"
+        },
+        "created_ts": {
+          "table": "support_tickets",
+          "column": "created_ts",
+          "data_type": "TIMESTAMP",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: 2025-10-01T09:57:49, 2025-10-01T14:23:09, 2025-10-01T14:41:13); no PII patterns matched."
+        },
+        "channel": {
+          "table": "support_tickets",
+          "column": "channel",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: Email, App Chat, Phone); no PII patterns matched."
+        },
+        "category": {
+          "table": "support_tickets",
+          "column": "category",
+          "data_type": "VARCHAR(32)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: KYC - Update, UPI - Failed Transaction, Fraud Report); no PII patterns matched."
+        },
+        "priority": {
+          "table": "support_tickets",
+          "column": "priority",
+          "data_type": "VARCHAR(8)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: MEDIUM, LOW, HIGH); no PII patterns matched."
+        },
+        "ticket_text": {
+          "table": "support_tickets",
+          "column": "ticket_text",
+          "data_type": "TEXT",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "FREE_TEXT",
+          "sensitivity_tag": "FREE_TEXT_PII",
+          "confidence": 0.93,
+          "detection_sources": [
+            "column_alias",
+            "free_text_scan"
+          ],
+          "embedded_pii_types": [
+            "AADHAAR",
+            "CARD_NUMBER",
+            "EMAIL",
+            "PAN",
+            "PHONE",
+            "SSN",
+            "UPI_ID"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "scrub_partial",
+            "Analyst": "scrub_redact"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "notes": {
+          "table": "support_tickets",
+          "column": "notes",
+          "data_type": "TEXT",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "FREE_TEXT",
+          "sensitivity_tag": "FREE_TEXT_PII",
+          "confidence": 0.93,
+          "detection_sources": [
+            "column_alias",
+            "free_text_scan"
+          ],
+          "embedded_pii_types": [
+            "AADHAAR",
+            "CARD_NUMBER",
+            "EMAIL",
+            "PAN",
+            "PHONE"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "scrub_partial",
+            "Analyst": "scrub_redact"
+          },
+          "sample_count": 82,
+          "null_ratio": 0.3167,
+          "inspection_note": null
+        },
+        "status": {
+          "table": "support_tickets",
+          "column": "status",
+          "data_type": "VARCHAR(12)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: CLOSED, OPEN, RESOLVED); no PII patterns matched."
+        },
+        "resolved_ts": {
+          "table": "support_tickets",
+          "column": "resolved_ts",
+          "data_type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 88,
+          "null_ratio": 0.2667,
+          "inspection_note": "Inspected 88 non-null samples (top values: 2026-09-30T23:59:00, 2025-10-03T19:11:01, 2025-10-06T09:36:11); no PII patterns matched."
+        },
+        "assigned_to": {
+          "table": "support_tickets",
+          "column": "assigned_to",
+          "data_type": "VARCHAR(20)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 98,
+          "null_ratio": 0.1833,
+          "inspection_note": "Inspected 98 non-null samples (top values: nri_desk_38, nri_desk_08, cc_agent_24); no PII patterns matched."
+        }
+      }
+    },
+    "transactions": {
+      "row_count": 100000,
+      "columns": {
+        "txn_id": {
+          "table": "transactions",
+          "column": "txn_id",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": true,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 1.0,
+          "detection_sources": [
+            "structural_key"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Structural join/primary identifier"
+        },
+        "account_no": {
+          "table": "transactions",
+          "column": "account_no",
+          "data_type": "VARCHAR(16)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "ACCOUNT_NUMBER",
+          "sensitivity_tag": "PII_HIGH",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "txn_ts": {
+          "table": "transactions",
+          "column": "txn_ts",
+          "data_type": "TIMESTAMP",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: 2025-10-01T00:03:33, 2025-10-01T00:28:02, 2025-10-01T00:37:55); no PII patterns matched."
+        },
+        "amount_inr": {
+          "table": "transactions",
+          "column": "amount_inr",
+          "data_type": "DECIMAL(15,2)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "BALANCE",
+          "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "range_band",
+            "Analyst": "redact"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "dr_cr": {
+          "table": "transactions",
+          "column": "dr_cr",
+          "data_type": "VARCHAR(2)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: DR, CR); no PII patterns matched."
+        },
+        "channel": {
+          "table": "transactions",
+          "column": "channel",
+          "data_type": "VARCHAR(12)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: UPI, INTERNAL, POS); no PII patterns matched."
+        },
+        "counterparty": {
+          "table": "transactions",
+          "column": "counterparty",
+          "data_type": "VARCHAR(80)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "FULL_NAME",
+          "sensitivity_tag": "PII_MEDIUM",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [
+            "PHONE",
+            "UPI_ID"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 83,
+          "null_ratio": 0.3083,
+          "inspection_note": null
+        },
+        "narration": {
+          "table": "transactions",
+          "column": "narration",
+          "data_type": "TEXT",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": "FREE_TEXT",
+          "sensitivity_tag": "FREE_TEXT_PII",
+          "confidence": 0.93,
+          "detection_sources": [
+            "column_alias",
+            "free_text_scan"
+          ],
+          "embedded_pii_types": [
+            "AADHAAR",
+            "PAN",
+            "PHONE",
+            "UPI_ID"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "scrub_partial",
+            "Analyst": "scrub_redact"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": null
+        },
+        "ref_no": {
+          "table": "transactions",
+          "column": "ref_no",
+          "data_type": "VARCHAR(24)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "REFERENCE_ID",
+          "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [
+            "AADHAAR",
+            "CARD_NUMBER"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 35,
+          "null_ratio": 0.9083,
+          "inspection_note": null
+        },
+        "rrn": {
+          "table": "transactions",
+          "column": "rrn",
+          "data_type": "VARCHAR(12)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "REFERENCE_ID",
+          "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias",
+            "regex:AADHAAR"
+          ],
+          "embedded_pii_types": [
+            "AADHAAR"
+          ],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "partial",
+            "Analyst": "hash"
+          },
+          "sample_count": 80,
+          "null_ratio": 0.3333,
+          "inspection_note": null
+        },
+        "bal_after": {
+          "table": "transactions",
+          "column": "bal_after",
+          "data_type": "DECIMAL(15,2)",
+          "nullable": true,
+          "primary_key": false,
+          "pii_type": "BALANCE",
+          "sensitivity_tag": "FINANCIAL_CONFIDENTIAL",
+          "confidence": 0.92,
+          "detection_sources": [
+            "column_alias"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "range_band",
+            "Analyst": "redact"
+          },
+          "sample_count": 119,
+          "null_ratio": 0.0083,
+          "inspection_note": null
+        },
+        "txn_status": {
+          "table": "transactions",
+          "column": "txn_status",
+          "data_type": "VARCHAR(10)",
+          "nullable": false,
+          "primary_key": false,
+          "pii_type": null,
+          "sensitivity_tag": "NON_SENSITIVE",
+          "confidence": 0.9,
+          "detection_sources": [
+            "sample_inspection"
+          ],
+          "embedded_pii_types": [],
+          "strategies": {
+            "Admin": "raw",
+            "Support": "raw",
+            "Analyst": "raw"
+          },
+          "sample_count": 120,
+          "null_ratio": 0.0,
+          "inspection_note": "Inspected 120 non-null samples (top values: SUCCESS, FAILED); no PII patterns matched."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+# Saffron Bank Ltd synthetic database: local PostgreSQL 16 + MySQL 8.0 with the data pre-loaded.
+#
+#   docker compose up -d        first start loads all data (allow 1-3 minutes)
+#   docker compose down -v      stop and delete both databases (next "up" reloads from scratch)
+#   mysql client tip: add --default-character-set=utf8mb4 so emoji display correctly
+#
+# The passwords below are throwaway defaults for a database on your own laptop.
+# Ports listen on 127.0.0.1 only. Copy .env.example to .env to change them.
+
+services:
+  postgres:
+    image: postgres:16.15
+    environment:
+      POSTGRES_DB: saffron_bank
+      POSTGRES_USER: ${PG_USER:-saffron}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-saffron_local_only}
+    ports:
+      - "127.0.0.1:${PG_PORT:-55432}:5432"
+    volumes:
+      - ./sql/postgres:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d saffron_bank -h 127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  mysql:
+    image: mysql:8.0.46
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci", "--local-infile=0"]
+    environment:
+      MYSQL_DATABASE: saffron_bank
+      MYSQL_USER: ${MYSQL_USER:-saffron}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-saffron_local_only}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_local_only}
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-53306}:3306"
+    volumes:
+      - ./sql/mysql:/docker-entrypoint-initdb.d:ro
+      - mysqldata:/var/lib/mysql
+    healthcheck:
+      # TCP ping: only succeeds once the init scripts have finished and the real server is listening
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 90
+
+volumes:
+  pgdata:
+  mysqldata:

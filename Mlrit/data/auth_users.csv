@@ -1,0 +1,10 @@
+username,display_name,role,email,password_hash,customer_id,created_at
+admin_anita,Anita Rao (Admin),Admin,admin_anita@saffronbank.example,9c428967c535abf13b8d58dcfff80732$dc296fe55a0ace7a3fda0ecee1a9a9561898e2ce0fe76541e6fb50c8d716ec8b,,2026-12-18T13:17:24.840993+00:00
+admin_farhan,Farhan Qureshi (Admin),Admin,admin_farhan@saffronbank.example,e86e45f8e13b95296652be720d9459b3$7ad65d5fdf1475337a738b29c41f0fdc0b3791564e8b448efd6901eb5ff89f7e,,2026-12-18T13:17:24.861899+00:00
+admin_meera,Meera Iyer (Admin),Admin,admin_meera@saffronbank.example,bcf51a5e5714667869e7170ce7ddefaa$5c98afc676818cf093129c22d64fe2e3114d035783681b9b5cbae0cf5cf3ea71,,2026-12-18T13:17:24.882422+00:00
+support_ravi,Ravi Kumar (Support),Support,support_ravi@saffronbank.example,47cf6623b09f6ede3bbba16177069ecb$529077d71af2e044abca2b39ac6b6ed95e8e400415aa98d4c392d1d58b0e3962,,2026-12-18T13:17:24.903973+00:00
+support_neha,Neha Gill (Support),Support,support_neha@saffronbank.example,3cc20576ea7c057bcefcddc1918a7ac9$9feb912b85c4e4801857c460e0a9284da2478fdd6349555775b5805fda6daea1,,2026-12-18T13:17:24.924510+00:00
+support_joseph,Joseph Pinto (Support),Support,support_joseph@saffronbank.example,6b23921d2c779dedbceac8056fc4f238$8e1a0373b31cec787f5947506cc5dc400d3d0d64b9c23f30966911a25cda4cbd,,2026-12-18T13:17:24.945024+00:00
+analyst_kavya,Kavya Hegde (Analyst),Analyst,analyst_kavya@saffronbank.example,da695af3980a06a15aa0636562f63624$98fb272e70bb0854ed492e18b39176921052116419d2915ac800b93672c5f65a,,2026-12-18T13:17:24.965593+00:00
+analyst_arnab,Arnab Dutta (Analyst),Analyst,analyst_arnab@saffronbank.example,78b068892249926b145cbc61021edea2$c7025f2940cf7fb0b34a5416eca3dfa374b9d4e0bf91117c1d5c36f0ea10d6ba,,2026-12-18T13:17:24.986922+00:00
+analyst_hetal,Hetal Shah (Analyst),Analyst,analyst_hetal@saffronbank.example,fb9874e1fc08acadc50ef2c5df8a6383$4f1b519b4606d61484bb0e2722ec84d245156717c52870908b70690acb991c67,,2026-12-18T13:17:25.007466+00:00

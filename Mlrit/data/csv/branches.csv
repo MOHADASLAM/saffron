@@ -1,0 +1,61 @@
+branch_code,ifsc,branch_nm,addr,city,state,pincode,branch_phone,branch_email,region,opened_on
+027168,SAFF0027168,Guwahati - Neelgiri Apartments,"Ground Floor, 214 Palm Road, Neelgiri Apartments",Guwahati,Assam,781004,+91 99999 90939,guwahati.neelgiri@saffronbank.example,North-East,1998-02-06
+045392,SAFF0045392,Bengaluru - Sneh Residency,"Ground Floor, 250 Shanti Path, Sneh Residency",Bengaluru,Karnataka,560083,+91 99999 01591,bengaluru.sneh@saffronbank.example,South,2000-07-04
+049956,SAFF0049956,Mumbai - Tulsi Residency,"Ground Floor, 68 Pragati Path, Tulsi Residency",Mumbai,Maharashtra,400043,+91 99999 86333,mumbai.tulsi@saffronbank.example,West,1999-02-15
+076998,SAFF0076998,Bengaluru - Kesar Residency,"Ground Floor, 94 Neelgiri Marg, Kesar Residency",Bengaluru,Karnataka,560046,+91 99999 15230,bengaluru.kesar@saffronbank.example,South,1998-12-27
+081438,SAFF0081438,New Delhi - Lotus Society,"Ground Floor, 5 Kesar Road, Lotus Society",New Delhi,Delhi,110057,+91 99999 97215,newdelhi.lotus@saffronbank.example,North,2001-02-01
+156279,SAFF0156279,Ahmedabad - Jasmine Society,"Ground Floor, 226 Pragati Main Road, Jasmine Society",Ahmedabad,Gujarat,380029,+91 99999 68474,ahmedabad.jasmine@saffronbank.example,West,2000-01-07
+158626,SAFF0158626,Pune - Tulsi Apartments,"Ground Floor, 86 Indira Main Road, Tulsi Apartments",Pune,Maharashtra,411046,+91-9999941803,pune.tulsi@saffronbank.example,West,2002-01-28
+174704,SAFF0174704,Surat - Ganga Township,"Ground Floor, 47 Banyan Lane, Ganga Township",Surat,Gujarat,395017,+91 99999 42686,surat.ganga@saffronbank.example,West,2002-02-12
+181123,SAFF0181123,Kozhikode - Indira Vihar,"Ground Floor, 93 Godavari Lane, Indira Vihar",Kozhikode,Kerala,673002,+91-9999975584,kozhikode.indira@saffronbank.example,South,1999-04-15
+203178,SAFF0203178,Bengaluru - Kaveri Residency,"Ground Floor, 25 Sneh Marg, Kaveri Residency",Bengaluru,Karnataka,560043,+91-9999978102,bengaluru.kaveri@saffronbank.example,South,2001-10-10
+213689,SAFF0213689,Patna - Sagar Township,"Ground Floor, 88 Kaveri Road, Sagar Township",Patna,Bihar,800009,+91-9999995676,patna.sagar@saffronbank.example,East,1999-09-11
+219530,SAFF0219530,Ahmedabad - Sagar Nagar,"Ground Floor, 240 Mogra Path, Sagar Nagar",Ahmedabad,Gujarat,380008,+91 99999 96267,ahmedabad.sagar@saffronbank.example,West,2000-08-21
+233274,SAFF0233274,Chennai - Gulmohar Heights,"Ground Floor, 232 Neelgiri Path, Gulmohar Heights",Chennai,Tamil Nadu,600068,+91-9999977670,chennai.gulmohar@saffronbank.example,South,2000-07-14
+264534,SAFF0264534,Amritsar - Kesar Nagar,"Ground Floor, 44 Tulsi Street, Kesar Nagar",Amritsar,Punjab,143007,+91 99999 65967,amritsar.kesar@saffronbank.example,North,1998-09-16
+271837,SAFF0271837,New Delhi - Saraswati Heights,"Ground Floor, 173 Indira Lane, Saraswati Heights",New Delhi,Delhi,110027,+91-9999947919,newdelhi.saraswati@saffronbank.example,North,1998-04-28
+271846,SAFF0271846,New Delhi - Krishna Society,"Ground Floor, 208 Godavari Path, Krishna Society",New Delhi,Delhi,110091,+91 99999 49092,newdelhi.krishna@saffronbank.example,North,1999-01-05
+291347,SAFF0291347,Bhubaneswar - Ganga Apartments,"Ground Floor, 203 Parijat Street, Ganga Apartments",Bhubaneswar,Odisha,751029,+91 99999 73335,bhubaneswar.ganga@saffronbank.example,East,2002-07-03
+337820,SAFF0337820,Hyderabad - Shanti Heights,"Ground Floor, 48 Saraswati Lane, Shanti Heights",Hyderabad,Telangana,500019,+91 99999 40497,hyderabad.shanti@saffronbank.example,South,1998-08-07
+342218,SAFF0342218,Kanpur - Ashoka Apartments,"Ground Floor, 7 Anand Cross Road, Ashoka Apartments",Kanpur,Uttar Pradesh,208014,+91-9999978265,kanpur.ashoka@saffronbank.example,North,2000-05-06
+342405,SAFF0342405,Mysuru - Tulsi Vihar,"Ground Floor, 225 Neelgiri Cross Road, Tulsi Vihar",Mysuru,Karnataka,570016,+91 99999 49252,mysuru.tulsi@saffronbank.example,South,1998-05-28
+352991,SAFF0352991,Nashik - Vasant Vihar,"Ground Floor, 84 Mogra Marg, Vasant Vihar",Nashik,Maharashtra,422007,+91 99999 77620,nashik.vasant@saffronbank.example,West,2001-10-27
+375711,SAFF0375711,Thiruvananthapuram - Godavari Enclave,"Ground Floor, 37 Sundar Main Road, Godavari Enclave",Thiruvananthapuram,Kerala,695011,+91 99999 45447,thiruvananthapuram.godavari@saffronbank.example,South,2001-08-17
+377184,SAFF0377184,Ludhiana - Chandan Extension,"Ground Floor, 173 Ganga Road, Chandan Extension",Ludhiana,Punjab,141009,+91 99999 53780,ludhiana.chandan@saffronbank.example,North,1995-10-08
+387131,SAFF0387131,Hyderabad - Chandan Gardens,"Ground Floor, 57 Ambika Path, Chandan Gardens",Hyderabad,Telangana,500085,+91 99999 35258,hyderabad.chandan@saffronbank.example,South,1999-09-01
+391995,SAFF0391995,Panaji - Banyan Apartments,"Ground Floor, 216 Anand Path, Banyan Apartments",Panaji,Goa,403003,+91-9999973928,panaji.banyan@saffronbank.example,West,2000-02-25
+395034,SAFF0395034,Varanasi - Saraswati Gardens,"Ground Floor, 186 Banyan Street, Saraswati Gardens",Varanasi,Uttar Pradesh,221007,+91 99999 39473,varanasi.saraswati@saffronbank.example,North,1997-08-22
+401289,SAFF0401289,Bhopal - Jasmine Township,"Ground Floor, 7 Lotus Marg, Jasmine Township",Bhopal,Madhya Pradesh,462005,+91-9999992791,bhopal.jasmine@saffronbank.example,Central,2000-02-02
+407298,SAFF0407298,Lucknow - Vasant Nagar,"Ground Floor, 238 Palm Road, Vasant Nagar",Lucknow,Uttar Pradesh,226018,+91 99999 00963,lucknow.vasant@saffronbank.example,North,2001-11-04
+435119,SAFF0435119,Pune - Jasmine Colony,"Ground Floor, 46 Tulsi Lane, Jasmine Colony",Pune,Maharashtra,411018,+91-9999965121,pune.jasmine@saffronbank.example,West,1998-03-05
+445284,SAFF0445284,Visakhapatnam - Neelgiri Puram,"Ground Floor, 75 Parijat Path, Neelgiri Puram",Visakhapatnam,Andhra Pradesh,530051,+91 99999 65206,visakhapatnam.neelgiri@saffronbank.example,South,1998-11-12
+467888,SAFF0467888,Kolkata - Godavari Residency,"Ground Floor, 141 Hari Lane, Godavari Residency",Kolkata,West Bengal,700141,+91-9999950130,kolkata.godavari@saffronbank.example,East,2001-11-27
+468377,SAFF0468377,Coimbatore - Hari Layout,"Ground Floor, 188 Mogra Road, Hari Layout",Coimbatore,Tamil Nadu,641038,+91 99999 97312,coimbatore.hari@saffronbank.example,South,2001-05-02
+499335,SAFF0499335,Kolkata - Neelgiri Vihar,"Ground Floor, 232 Vasant Path, Neelgiri Vihar",Kolkata,West Bengal,700102,+91 99999 25324,kolkata.neelgiri@saffronbank.example,East,2000-05-21
+500833,SAFF0500833,Warangal - Parijat Layout,"Ground Floor, 247 Pragati Lane, Parijat Layout",Warangal,Telangana,506006,+91 99999 68586,warangal.parijat@saffronbank.example,South,1999-09-30
+501968,SAFF0501968,Mumbai - Mogra Gardens,"Ground Floor, 47 Ashoka Street, Mogra Gardens",Mumbai,Maharashtra,400056,+91 99999 44636,mumbai.mogra@saffronbank.example,West,2000-08-21
+502765,SAFF0502765,Chennai - Sagar Gardens,"Ground Floor, 188 Banyan Cross Road, Sagar Gardens",Chennai,Tamil Nadu,600036,+91 99999 85558,chennai.sagar@saffronbank.example,South,2001-07-22
+526632,SAFF0526632,Mangaluru - Gulmohar Park,"Ground Floor, 94 Tulsi Path, Gulmohar Park",Mangaluru,Karnataka,575013,+91-9999946167,mangaluru.gulmohar@saffronbank.example,South,2001-05-26
+530601,SAFF0530601,Chennai - Saraswati Township,"Ground Floor, 195 Mogra Road, Saraswati Township",Chennai,Tamil Nadu,600051,+91 99999 43438,chennai.saraswati@saffronbank.example,South,2000-05-18
+533473,SAFF0533473,Mumbai - Sundar Heights,"Ground Floor, 47 Kamal Main Road, Sundar Heights",Mumbai,Maharashtra,400050,+91 99999 78528,mumbai.sundar@saffronbank.example,West,1999-06-02
+583033,SAFF0583033,Nagpur - Hari Society,"Ground Floor, 241 Saraswati Cross Road, Hari Society",Nagpur,Maharashtra,440037,+91-9999942420,nagpur.hari@saffronbank.example,West,2002-07-02
+587648,SAFF0587648,Jaipur - Godavari Nagar,"Ground Floor, 245 Ambika Lane, Godavari Nagar",Jaipur,Rajasthan,302025,+91 99999 37387,jaipur.godavari@saffronbank.example,North,1998-03-27
+590505,SAFF0590505,Kochi - Hari Gardens,"Ground Floor, 233 Shanti Marg, Hari Gardens",Kochi,Kerala,682035,+91 99999 69090,kochi.hari@saffronbank.example,South,1998-08-30
+592812,SAFF0592812,Mumbai - Kesar Extension,"Ground Floor, 198 Saraswati Lane, Kesar Extension",Mumbai,Maharashtra,400019,+91-9999987691,mumbai.kesar@saffronbank.example,West,1998-11-01
+593350,SAFF0593350,Vadodara - Palm Residency,"Ground Floor, 128 Ganga Street, Palm Residency",Vadodara,Gujarat,390023,+91 99999 82092,vadodara.palm@saffronbank.example,West,1996-06-14
+614311,SAFF0614311,Madurai - Kesar Enclave,"Ground Floor, 15 Ganga Road, Kesar Enclave",Madurai,Tamil Nadu,625016,+91 99999 19637,madurai.kesar@saffronbank.example,South,2002-09-05
+675324,SAFF0675324,Vijayawada - Anand Colony,"Ground Floor, 223 Sagar Cross Road, Anand Colony",Vijayawada,Andhra Pradesh,520010,+91 99999 43849,vijayawada.anand@saffronbank.example,South,1998-11-15
+748519,SAFF0748519,Noida - Neelgiri Park,"Ground Floor, 171 Saraswati Street, Neelgiri Park",Noida,Uttar Pradesh,201304,+91 99999 84843,noida.neelgiri@saffronbank.example,North,1999-09-14
+782082,SAFF0782082,Dehradun - Chandan Extension,"Ground Floor, 244 Sneh Cross Road, Chandan Extension",Dehradun,Uttarakhand,248006,+91 99999 33303,dehradun.chandan@saffronbank.example,North,2001-06-21
+790652,SAFF0790652,New Delhi - Ashoka Park,"Ground Floor, 33 Gulmohar Marg, Ashoka Park",New Delhi,Delhi,110093,+91-9999908697,newdelhi.ashoka@saffronbank.example,North,2002-04-09
+803128,SAFF0803128,Hyderabad - Palm Enclave,"Ground Floor, 119 Sundar Main Road, Palm Enclave",Hyderabad,Telangana,500084,+91-9999988858,hyderabad.palm@saffronbank.example,South,1999-03-08
+887434,SAFF0887434,Ranchi - Kesar Apartments,"Ground Floor, 245 Kaveri Marg, Kesar Apartments",Ranchi,Jharkhand,834010,+91-9999928264,ranchi.kesar@saffronbank.example,East,2002-03-02
+888475,SAFF0888475,Pune - Sagar Nagar,"Ground Floor, 165 Mogra Cross Road, Sagar Nagar",Pune,Maharashtra,411013,+91 99999 68096,pune.sagar@saffronbank.example,West,2000-09-18
+903871,SAFF0903871,Raipur - Champa Gardens,"Ground Floor, 117 Shanti Lane, Champa Gardens",Raipur,Chhattisgarh,492010,+91-9999931567,raipur.champa@saffronbank.example,Central,1997-09-18
+908296,SAFF0908296,Bengaluru - Jasmine Apartments,"Ground Floor, 139 Kesar Street, Jasmine Apartments",Bengaluru,Karnataka,560003,+91 99999 52108,bengaluru.jasmine@saffronbank.example,South,2001-12-19
+940396,SAFF0940396,Indore - Godavari Vihar,"Ground Floor, 22 Kamal Street, Godavari Vihar",Indore,Madhya Pradesh,452002,+91-9999984638,indore.godavari@saffronbank.example,Central,2001-11-21
+943712,SAFF0943712,Gurugram - Champa Puram,"Ground Floor, 60 Neelgiri Cross Road, Champa Puram",Gurugram,Haryana,122002,+91 99999 02811,gurugram.champa@saffronbank.example,North,1995-08-20
+983843,SAFF0983843,Hyderabad - Ashoka Township,"Ground Floor, 204 Ashoka Marg, Ashoka Township",Hyderabad,Telangana,500089,+91 99999 54225,hyderabad.ashoka@saffronbank.example,South,1999-10-24
+985677,SAFF0985677,Ahmedabad - Kamal Puram,"Ground Floor, 110 Neelgiri Main Road, Kamal Puram",Ahmedabad,Gujarat,380009,+91 99999 43105,ahmedabad.kamal@saffronbank.example,West,2001-05-04
+990424,SAFF0990424,Chandigarh - Kesar Puram,"Ground Floor, 136 Indira Cross Road, Kesar Puram",Chandigarh,Chandigarh,160006,+91 99999 59122,chandigarh.kesar@saffronbank.example,North,1995-05-22
+995823,SAFF0995823,Kolkata - Kamal Gardens,"Ground Floor, 66 Tulsi Main Road, Kamal Gardens",Kolkata,West Bengal,700156,+91-9999911778,kolkata.kamal@saffronbank.example,East,2001-03-01
